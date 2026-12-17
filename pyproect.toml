@@ -1,2 +1,2 @@
 [tool.vercel]
-entrypoint = "weather:handler"
+entrypoint = "api.weather:handler"
