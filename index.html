@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>SkyCast — Weather Forecast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">☀</span> skycast</a>
+      <span class="top-note">WEATHER, MADE SIMPLE</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR WEATHER DASHBOARD</p>
+      <h1>Forecast for <span>anywhere.</span></h1>
+      <p class="subtitle">A little clarity for whatever the day brings.</p>
+      <form id="search-form" class="search">
+        <span class="search-icon">⌕</span>
+        <input id="city-input" type="text" placeholder="Search a city, e.g. Puducherry" autocomplete="off" required>
+        <button type="submit" id="search-button">Search <span>→</span></button>
+      </form>
+      <p class="hint">Try: Puducherry, Chennai, Bengaluru, London</p>
+    </section>
+
+    <div id="message" class="message" role="status" aria-live="polite">Search for a city to see its latest weather.</div>
+
+    <section id="weather" class="weather hidden">
+      <div class="current-card">
+        <div class="current-top">
+          <div>
+            <p class="eyebrow light">CURRENT WEATHER</p>
+            <h2 id="location">—</h2>
+            <p id="condition" class="condition">—</p>
+          </div>
+          <img id="weather-icon" class="weather-icon" alt="Weather icon">
+        </div>
+        <div class="temperature-line">
+          <div id="temperature" class="temperature">—°</div>
+          <div class="feels">Feels like <strong id="feels-like">—°</strong></div>
+        </div>
+        <div class="current-bottom">
+          <div><span>HUMIDITY</span><strong id="humidity">—%</strong></div>
+          <div><span>WIND SPEED</span><strong id="wind">— m/s</strong></div>
+          <div><span>CONDITIONS</span><strong id="condition-short">—</strong></div>
+        </div>
+      </div>
+
+      <div class="forecast-heading">
+        <div><p class="eyebrow">LOOKING AHEAD</p><h2>5-day forecast</h2></div>
+        <span class="forecast-tag">3-hour data · Daily summary</span>
+      </div>
+      <div id="forecast" class="forecast-grid"></div>
+      <p class="disclaimer">Weather data provided by OpenWeather. Forecast values are estimates.</p>
+    </section>
+
+    <footer>Made for curious skies <span>✦</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
